@@ -1,9 +1,14 @@
 package app.aaps.pump.common.defs
 
-// TODO there are 3 classes now, that do similar things, sort of, need to define exact rules: PumpDeviceState, PumpDriverState, PumpStatusState
+import app.aaps.core.ui.compose.StatusLevel
+import app.aaps.pump.common.R
 
-enum class PumpRunningState(val status: String) {
+// TODO there are 3 classes now, that do similar things, sort of, need to define exact rules: PumpDeviceState,
+//     PumpDriverState, PumpStatusState
 
-    Running("normal"),
-    Suspended("suspended");
+enum class PumpRunningState(val status: String, var resourceId: Int, var statusLevel: StatusLevel) {
+    Unknown("unknown", R.string.pump_status_unknown, StatusLevel.UNSPECIFIED),
+    Running("normal", R.string.pump_status_running, StatusLevel.NORMAL),
+    Suspended("suspended", R.string.pump_status_suspended, StatusLevel.CRITICAL)
+    ;
 }

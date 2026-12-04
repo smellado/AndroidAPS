@@ -248,6 +248,7 @@ class MedtronicPumpPlugin(
 
     override fun initPumpStatusData() {
         medtronicPumpStatus.lastConnection = preferences.get(RileyLinkLongKey.LastGoodDeviceCommunicationTime)
+        medtronicPumpStatus.lastDataTime = medtronicPumpStatus.lastConnection
         medtronicPumpStatus.previousConnection = medtronicPumpStatus.lastConnection
 
         aapsLogger.debug(LTag.PUMP, "initPumpStatusData: $medtronicPumpStatus")
@@ -618,7 +619,7 @@ class MedtronicPumpPlugin(
     override val baseBasalRate: PumpRate
         get() = PumpRate(medtronicPumpStatus.basalProfileForHour)
 
-    fun triggerUIChange() {
+    override fun triggerUIChange() {
         rxBus.send(EventMedtronicPumpValuesChanged())
     }
 
